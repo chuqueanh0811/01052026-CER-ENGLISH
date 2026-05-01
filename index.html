@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career English Review App</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0B3D91',
+                            bluehover: '#123C69',
+                            yellow: '#F9B208',
+                            yellowhover: '#F4A900',
+                            pink: '#D81B60',
+                            pinkhover: '#C2185B',
+                            bg: '#FFF8E7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FFF8E7; color: #123C69; }
+        .fade-in { animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(11, 61, 145, 0.15); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- DATA: 240 QUESTION BANK ---
+        // Each Unit has exactly 20 questions: 10 MCQ, 5 Match, 5 Fill
+        // Distribution per unit: 7 Recognition, 8 Understanding, 5 Application
+        const questionBank = [
+            // UNIT 1: Family, Friends & Jobs (1-20)
+            { id: '1-1', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I ___ an IT technician.', options: ['am', 'is', 'are', 'be'], correctAnswer: 'am', explanation: 'Use "am" with the pronoun "I".' },
+            { id: '1-2', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'He ___ an HVAC worker.', options: ['am', 'is', 'are', 'be'], correctAnswer: 'is', explanation: 'Use "is" with singular pronouns like "he".' },
+            { id: '1-3', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: '___ you an automation engineer?', options: ['Am', 'Is', 'Are', 'Do'], correctAnswer: 'Are', explanation: 'Use "Are" for the pronoun "you".' },
+            { id: '1-4', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'This is John. ___ job is programming robots.', options: ['His', 'Her', 'My', 'Their'], correctAnswer: 'His', explanation: '"His" is the possessive adjective for a male.' },
+            { id: '1-5', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'We ___ electricians. We fix wires.', options: ['am', 'is', 'are', 'be'], correctAnswer: 'are', explanation: 'Use "are" with plural pronouns like "we".' },
+            { id: '1-6', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'What does an HVAC technician do?', options: ['Writes code', 'Repairs air conditioners', 'Cooks food', 'Drives buses'], correctAnswer: 'Repairs air conditioners', explanation: 'HVAC stands for Heating, Ventilation, and Air Conditioning.' },
+            { id: '1-7', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'understanding', careerField: 'Mechatronics', questionText: 'My father ___ in a large car factory.', options: ['work', 'works', 'working', 'to work'], correctAnswer: 'works', explanation: 'Use the present simple "works" for a third-person singular subject.' },
+            { id: '1-8', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'understanding', careerField: 'Automation', questionText: 'They ___ fix the old machines. They only install new ones.', options: ['don\'t', 'doesn\'t', 'aren\'t', 'isn\'t'], correctAnswer: 'don\'t', explanation: 'Use "don\'t" for negative present simple with "they".' },
+            { id: '1-9', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'understanding', careerField: 'IT', questionText: 'Does she ___ the network servers?', options: ['maintains', 'maintaining', 'maintain', 'maintained'], correctAnswer: 'maintain', explanation: 'After "does", use the base verb "maintain".' },
+            { id: '1-10', unit: 1, topic: 'Family, Friends & Jobs', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'Our tools ___ in the blue box.', options: ['is', 'are', 'am', 'be'], correctAnswer: 'are', explanation: '"Tools" is plural, so use "are".' },
+            { id: '1-11', unit: 1, topic: 'Family, Friends & Jobs', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the pronoun to its possessive adjective.', pairs: [{left: 'I', right: 'My'}, {left: 'He', right: 'His'}, {left: 'She', right: 'Her'}, {left: 'We', right: 'Our'}], explanation: 'These are the matching pronouns and possessive adjectives.' },
+            { id: '1-12', unit: 1, topic: 'Family, Friends & Jobs', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the job title to the field.', pairs: [{left: 'Electrician', right: 'Wiring'}, {left: 'Programmer', right: 'IT'}, {left: 'HVAC Worker', right: 'Air Conditioning'}, {left: 'Robotics Engineer', right: 'Automation'}], explanation: 'Each job belongs to a specific technical field.' },
+            { id: '1-13', unit: 1, topic: 'Family, Friends & Jobs', type: 'matching', level: 'understanding', careerField: 'IT', questionText: 'Match the verb to the object.', pairs: [{left: 'Repair', right: 'Machines'}, {left: 'Write', right: 'Code'}, {left: 'Install', right: 'Software'}, {left: 'Design', right: 'Circuits'}], explanation: 'These are common verb-noun collocations in engineering.' },
+            { id: '1-14', unit: 1, topic: 'Family, Friends & Jobs', type: 'matching', level: 'understanding', careerField: 'HVAC', questionText: 'Match the description to the person.', pairs: [{left: 'Fixes pipes', right: 'Plumber'}, {left: 'Fixes computers', right: 'IT Technician'}, {left: 'Builds robots', right: 'Mechatronics Engineer'}, {left: 'Fixes lights', right: 'Electrician'}], explanation: 'Different jobs have different daily tasks.' },
+            { id: '1-15', unit: 1, topic: 'Family, Friends & Jobs', type: 'matching', level: 'application', careerField: 'Mechatronics', questionText: 'Match the workplace to the correct job.', pairs: [{left: 'Server Room', right: 'IT Admin'}, {left: 'Assembly Line', right: 'Automation Worker'}, {left: 'Rooftop AC Unit', right: 'HVAC Tech'}, {left: 'Power Grid', right: 'Electrician'}], explanation: 'Technicians work in specific environments.' },
+            { id: '1-16', unit: 1, topic: 'Family, Friends & Jobs', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'My brother and I ___ mechatronics students.', correctAnswer: 'are', explanation: 'Use "are" for the plural subject "My brother and I".' },
+            { id: '1-17', unit: 1, topic: 'Family, Friends & Jobs', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'She ___ (work) as an IT support specialist.', correctAnswer: 'works', explanation: 'Add "s" to the verb for a third-person singular subject in present simple.' },
+            { id: '1-18', unit: 1, topic: 'Family, Friends & Jobs', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'The technician ___ (repair) the ventilation system every month.', correctAnswer: 'repairs', explanation: 'Add "s" to the verb for a third-person singular subject in present simple.' },
+            { id: '1-19', unit: 1, topic: 'Family, Friends & Jobs', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: '___ (be) you ready to start the automation process?', correctAnswer: 'are', explanation: 'Use "are" with the pronoun "you".' },
+            { id: '1-20', unit: 1, topic: 'Family, Friends & Jobs', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'This is Tom. ___ (he) main job is testing circuits.', correctAnswer: 'his', explanation: 'Use the possessive adjective "his" for a male subject.' },
+
+            // UNIT 2: Leisure Time & Abilities (21-40)
+            { id: '2-1', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I ___ write Python code.', options: ['can', 'am', 'do', 'have'], correctAnswer: 'can', explanation: 'Use "can" to express ability.' },
+            { id: '2-2', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'He ___ fix the AC because he doesn\'t have the tools.', options: ['cannot', 'don\'t', 'doesn\'t', 'isn\'t'], correctAnswer: 'cannot', explanation: '"Cannot" (or can\'t) expresses lack of ability.' },
+            { id: '2-3', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'We ___ play football on Sundays.', options: ['usually', 'usual', 'always are', 'never do'], correctAnswer: 'usually', explanation: '"Usually" is an adverb of frequency placed before the main verb.' },
+            { id: '2-4', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'Do you ___ judo in your free time?', options: ['play', 'go', 'do', 'make'], correctAnswer: 'do', explanation: 'Use "do" with martial arts like judo.' },
+            { id: '2-5', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'She often ___ swimming on weekends.', options: ['goes', 'plays', 'does', 'makes'], correctAnswer: 'goes', explanation: 'Use "go" (goes) with activities ending in -ing.' },
+            { id: '2-6', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: '___ you operate this heavy machinery?', options: ['Can', 'Are', 'Does', 'Have'], correctAnswer: 'Can', explanation: 'Use "Can" to ask about ability.' },
+            { id: '2-7', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'understanding', careerField: 'Mechatronics', questionText: 'The robot is broken, so it ___ move its arm.', options: ['can\'t', 'isn\'t', 'doesn\'t', 'won\'t'], correctAnswer: 'can\'t', explanation: '"can\'t" shows the robot lacks the ability to move right now.' },
+            { id: '2-8', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'understanding', careerField: 'Automation', questionText: 'I ___ check my emails before I start working. (100% of the time)', options: ['always', 'sometimes', 'rarely', 'never'], correctAnswer: 'always', explanation: '"Always" means 100% of the time.' },
+            { id: '2-9', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'understanding', careerField: 'IT', questionText: 'He ___ uses that old software. (0% of the time)', options: ['never', 'often', 'usually', 'always'], correctAnswer: 'never', explanation: '"Never" means 0% of the time.' },
+            { id: '2-10', unit: 2, topic: 'Leisure Time & Abilities', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'Which sentence is correct?', options: ['I often install sensors.', 'I install often sensors.', 'Often I installing sensors.', 'I install sensors oftenly.'], correctAnswer: 'I often install sensors.', explanation: 'The adverb of frequency goes before the main verb.' },
+            { id: '2-11', unit: 2, topic: 'Leisure Time & Abilities', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the sport to the correct verb.', pairs: [{left: 'Basketball', right: 'Play'}, {left: 'Swimming', right: 'Go'}, {left: 'Karate', right: 'Do'}, {left: 'Tennis', right: 'Play'}], explanation: 'Play for ball sports, Go for -ing sports, Do for martial arts.' },
+            { id: '2-12', unit: 2, topic: 'Leisure Time & Abilities', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the frequency adverb to its meaning.', pairs: [{left: 'Always', right: '100%'}, {left: 'Usually', right: '80%'}, {left: 'Sometimes', right: '50%'}, {left: 'Never', right: '0%'}], explanation: 'Adverbs of frequency represent different percentages.' },
+            { id: '2-13', unit: 2, topic: 'Leisure Time & Abilities', type: 'matching', level: 'understanding', careerField: 'IT', questionText: 'Match the ability to the IT tool.', pairs: [{left: 'Type fast', right: 'Keyboard'}, {left: 'Click precisely', right: 'Mouse'}, {left: 'See code clearly', right: 'Monitor'}, {left: 'Store data', right: 'Hard Drive'}], explanation: 'Different hardware enables different abilities.' },
+            { id: '2-14', unit: 2, topic: 'Leisure Time & Abilities', type: 'matching', level: 'understanding', careerField: 'HVAC', questionText: 'Match the worker to their ability.', pairs: [{left: 'Electrician', right: 'Can wire panels'}, {left: 'HVAC Tech', right: 'Can install ACs'}, {left: 'Programmer', right: 'Can write apps'}, {left: 'Mechanic', right: 'Can fix engines'}], explanation: 'Careers require specific technical abilities.' },
+            { id: '2-15', unit: 2, topic: 'Leisure Time & Abilities', type: 'matching', level: 'application', careerField: 'Mechatronics', questionText: 'Match the problem with the inability.', pairs: [{left: 'No power', right: 'Cannot turn on'}, {left: 'Broken screen', right: 'Cannot see output'}, {left: 'Virus', right: 'Cannot run smoothly'}, {left: 'Loose wire', right: 'Cannot connect'}], explanation: 'Technical problems lead to system inabilities.' },
+            { id: '2-16', unit: 2, topic: 'Leisure Time & Abilities', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'I ___ (ability) program a PLC controller.', correctAnswer: 'can', explanation: 'Use "can" for ability.' },
+            { id: '2-17', unit: 2, topic: 'Leisure Time & Abilities', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'He is very busy, so he ___ (0%) plays video games.', correctAnswer: 'never', explanation: 'Use "never" for 0% frequency.' },
+            { id: '2-18', unit: 2, topic: 'Leisure Time & Abilities', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'We ___ (100%) wear safety glasses in the workshop.', correctAnswer: 'always', explanation: 'Use "always" for 100% frequency.' },
+            { id: '2-19', unit: 2, topic: 'Leisure Time & Abilities', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'She ___ (ability negative) fix the motherboard without a manual.', correctAnswer: 'cannot', explanation: 'Cannot or can\'t expresses inability.' },
+            { id: '2-20', unit: 2, topic: 'Leisure Time & Abilities', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'They ___ (80%) test the robots before lunch.', correctAnswer: 'usually', explanation: 'Use "usually" or "often" for high frequency.' },
+
+            // UNIT 3: Places & Directions (41-60)
+            { id: '3-1', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'There ___ a server room on the second floor.', options: ['is', 'are', 'am', 'be'], correctAnswer: 'is', explanation: 'Use "is" with singular nouns.' },
+            { id: '3-2', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'There ___ three air conditioners in the lab.', options: ['is', 'are', 'am', 'be'], correctAnswer: 'are', explanation: 'Use "are" with plural nouns.' },
+            { id: '3-3', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'The toolbox is ___ the table.', options: ['on', 'in front', 'next', 'between'], correctAnswer: 'on', explanation: '"On" describes position resting on a surface.' },
+            { id: '3-4', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'The workshop is ___ to the main office.', options: ['next', 'near', 'on', 'under'], correctAnswer: 'next', explanation: 'The preposition phrase is "next to".' },
+            { id: '3-5', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'Are there ___ new computers in the lab?', options: ['any', 'some', 'a', 'an'], correctAnswer: 'any', explanation: 'Use "any" in questions for plural nouns.' },
+            { id: '3-6', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'I need ___ safety helmet before entering the site.', options: ['a', 'an', 'some', 'any'], correctAnswer: 'a', explanation: 'Use "a" before singular nouns starting with a consonant sound.' },
+            { id: '3-7', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'understanding', careerField: 'Mechatronics', questionText: 'There is a robot ___ the two conveyors.', options: ['between', 'next', 'in', 'on'], correctAnswer: 'between', explanation: '"Between" is used when an object is in the middle of two other objects.' },
+            { id: '3-8', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'understanding', careerField: 'Automation', questionText: '___ there any cables left in the cabinet?', options: ['Are', 'Is', 'Do', 'Have'], correctAnswer: 'Are', explanation: 'Use "Are" for plural nouns in questions.' },
+            { id: '3-9', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'understanding', careerField: 'IT', questionText: 'The router is hiding ___ the desk. I can\'t see it easily.', options: ['under', 'on', 'above', 'next'], correctAnswer: 'under', explanation: '"Under" means below a surface.' },
+            { id: '3-10', unit: 3, topic: 'Places & Directions', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'We don\'t have ___ spare parts in the warehouse.', options: ['any', 'some', 'a', 'an'], correctAnswer: 'any', explanation: 'Use "any" in negative sentences.' },
+            { id: '3-11', unit: 3, topic: 'Places & Directions', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the place with its purpose.', pairs: [{left: 'Workshop', right: 'Building things'}, {left: 'Lab', right: 'Testing equipment'}, {left: 'Server Room', right: 'Storing data'}, {left: 'Office', right: 'Doing paperwork'}], explanation: 'Different rooms have different technical purposes.' },
+            { id: '3-12', unit: 3, topic: 'Places & Directions', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the preposition to its opposite.', pairs: [{left: 'On', right: 'Under'}, {left: 'In front of', right: 'Behind'}, {left: 'Next to', right: 'Far from'}, {left: 'Inside', right: 'Outside'}], explanation: 'Prepositions of place often have direct opposites.' },
+            { id: '3-13', unit: 3, topic: 'Places & Directions', type: 'matching', level: 'understanding', careerField: 'IT', questionText: 'Match the item to its typical location.', pairs: [{left: 'Servers', right: 'In the rack'}, {left: 'Cables', right: 'Under the floor'}, {left: 'Monitor', right: 'On the desk'}, {left: 'Router', right: 'On the wall'}], explanation: 'IT equipment is installed in specific locations.' },
+            { id: '3-14', unit: 3, topic: 'Places & Directions', type: 'matching', level: 'understanding', careerField: 'HVAC', questionText: 'Match the HVAC unit to its location.', pairs: [{left: 'Chiller', right: 'On the roof'}, {left: 'Thermostat', right: 'On the wall'}, {left: 'Ducts', right: 'In the ceiling'}, {left: 'Water pump', right: 'In the basement'}], explanation: 'HVAC components are spread throughout a building.' },
+            { id: '3-15', unit: 3, topic: 'Places & Directions', type: 'matching', level: 'application', careerField: 'Mechatronics', questionText: 'Match the tool to where it is kept.', pairs: [{left: 'Screwdriver', right: 'Tool cabinet'}, {left: 'Multimeter', right: 'Testing bench'}, {left: 'Heavy motor', right: 'Storage floor'}, {left: 'Safety glasses', right: 'Locker'}], explanation: 'Organizing tools is essential in a workshop.' },
+            { id: '3-16', unit: 3, topic: 'Places & Directions', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'There ___ (be/plural) many sensors on this assembly line.', correctAnswer: 'are', explanation: 'Use "are" for plural subjects.' },
+            { id: '3-17', unit: 3, topic: 'Places & Directions', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'The network switch is ___ the router and the server.', correctAnswer: 'between', explanation: 'Use "between" when an object is in the middle of two others.' },
+            { id: '3-18', unit: 3, topic: 'Places & Directions', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'Please stand in ___ of the machine to operate it.', correctAnswer: 'front', explanation: 'The phrase is "in front of".' },
+            { id: '3-19', unit: 3, topic: 'Places & Directions', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'There isn\'t ___ oil left in the tank.', correctAnswer: 'any', explanation: 'Use "any" in negative sentences.' },
+            { id: '3-20', unit: 3, topic: 'Places & Directions', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'The fire extinguisher is ___ the wall.', correctAnswer: 'on', explanation: 'Use "on" for things attached to a wall surface.' },
+
+            // UNIT 4: Food, Drink & Health (61-80)
+            { id: '4-1', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'Water is an ___ noun.', options: ['uncountable', 'countable', 'plural', 'adjective'], correctAnswer: 'uncountable', explanation: 'Liquids are generally uncountable.' },
+            { id: '4-2', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'How ___ water should a worker drink daily?', options: ['much', 'many', 'some', 'any'], correctAnswer: 'much', explanation: 'Use "how much" with uncountable nouns.' },
+            { id: '4-3', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'How ___ breaks do you take in a shift?', options: ['many', 'much', 'some', 'any'], correctAnswer: 'many', explanation: 'Use "how many" with countable nouns like "breaks".' },
+            { id: '4-4', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'You ___ eat junk food every day. It\'s unhealthy.', options: ['shouldn\'t', 'should', 'can', 'must'], correctAnswer: 'shouldn\'t', explanation: 'Use "shouldn\'t" for bad advice.' },
+            { id: '4-5', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'Apple is a ___ noun.', options: ['countable', 'uncountable', 'verb', 'adverb'], correctAnswer: 'countable', explanation: 'You can count apples (one apple, two apples).' },
+            { id: '4-6', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'I am tired. What ___ I do?', options: ['should', 'shouldn\'t', 'am', 'do'], correctAnswer: 'should', explanation: 'Use "should" to ask for advice.' },
+            { id: '4-7', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'understanding', careerField: 'Mechatronics', questionText: 'Technicians ___ stretch their backs after heavy lifting.', options: ['should', 'shouldn\'t', 'are', 'don\'t'], correctAnswer: 'should', explanation: '"Should" is used to give good advice for health.' },
+            { id: '4-8', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'understanding', careerField: 'Automation', questionText: 'We don\'t have ___ coffee left in the breakroom.', options: ['much', 'many', 'a', 'an'], correctAnswer: 'much', explanation: 'Coffee is uncountable, so use "much" in negative sentences.' },
+            { id: '4-9', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'understanding', careerField: 'IT', questionText: 'Staring at screens all day is bad. You ___ rest your eyes.', options: ['should', 'shouldn\'t', 'can\'t', 'won\'t'], correctAnswer: 'should', explanation: 'Resting eyes is good advice, so use "should".' },
+            { id: '4-10', unit: 4, topic: 'Food, Drink & Health', type: 'multiple-choice', level: 'understanding', careerField: 'HVAC', questionText: 'How ___ hours of sleep did you get?', options: ['many', 'much', 'some', 'any'], correctAnswer: 'many', explanation: '"Hours" is countable, so use "many".' },
+            { id: '4-11', unit: 4, topic: 'Food, Drink & Health', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the noun to its type.', pairs: [{left: 'Coffee', right: 'Uncountable'}, {left: 'Tool', right: 'Countable'}, {left: 'Information', right: 'Uncountable'}, {left: 'Machine', right: 'Countable'}], explanation: 'Some technical terms are countable, others are not.' },
+            { id: '4-12', unit: 4, topic: 'Food, Drink & Health', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the health problem to the advice.', pairs: [{left: 'Backache', right: 'Should rest'}, {left: 'Headache', right: 'Should take aspirin'}, {left: 'Tired eyes', right: 'Should look away from screen'}, {left: 'Thirsty', right: 'Should drink water'}], explanation: 'Match symptoms with logical advice.' },
+            { id: '4-13', unit: 4, topic: 'Food, Drink & Health', type: 'matching', level: 'understanding', careerField: 'IT', questionText: 'Match the quantifier to the noun.', pairs: [{left: 'How much', right: 'Time'}, {left: 'How many', right: 'Computers'}, {left: 'A lot of', right: 'Data'}, {left: 'A few', right: 'Cables'}], explanation: 'Match quantifiers with countable/uncountable nouns.' },
+            { id: '4-14', unit: 4, topic: 'Food, Drink & Health', type: 'matching', level: 'understanding', careerField: 'HVAC', questionText: 'Match the safety rule.', pairs: [{left: 'Lifting heavy AC', right: 'Should use your legs'}, {left: 'Working on roof', right: 'Should wear sunscreen'}, {left: 'Dusty area', right: 'Should wear a mask'}, {left: 'Loud noise', right: 'Should wear earplugs'}], explanation: 'Health and safety in the workplace requires specific actions.' },
+            { id: '4-15', unit: 4, topic: 'Food, Drink & Health', type: 'matching', level: 'application', careerField: 'Mechatronics', questionText: 'Match the healthy habit for workers.', pairs: [{left: 'Dehydration', right: 'Drink 2L water'}, {left: 'Eye strain', right: 'Blink often'}, {left: 'Fatigue', right: 'Sleep 8 hours'}, {left: 'Muscle pain', right: 'Stretch daily'}], explanation: 'Good habits prevent workplace injuries.' },
+            { id: '4-16', unit: 4, topic: 'Food, Drink & Health', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'How ___ money does a new robot cost?', correctAnswer: 'much', explanation: '"Money" is uncountable.' },
+            { id: '4-17', unit: 4, topic: 'Food, Drink & Health', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'You ___ (advice) backup your data every day.', correctAnswer: 'should', explanation: 'Use "should" for strong recommendations.' },
+            { id: '4-18', unit: 4, topic: 'Food, Drink & Health', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'How ___ air filters do we need to replace?', correctAnswer: 'many', explanation: '"Filters" are countable.' },
+            { id: '4-19', unit: 4, topic: 'Food, Drink & Health', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'Workers ___ (negative advice) touch live wires.', correctAnswer: 'shouldn\'t', explanation: 'Use shouldn\'t for things that are dangerous or bad to do.' },
+            { id: '4-20', unit: 4, topic: 'Food, Drink & Health', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'There isn\'t ___ time left to finish the test.', correctAnswer: 'much', explanation: 'Use "much" with uncountable nouns in negative sentences.' },
+
+            // UNIT 5: Special Occasions & Clothes (81-100)
+            { id: '5-1', unit: 5, topic: 'Special Occasions & Clothes', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I ___ wearing a blue uniform today.', options: ['am', 'is', 'are', 'be'], correctAnswer: 'am', explanation: 'Use "am" with I in present continuous.' },
+            { id: '5-2', unit: 5, topic: 'Special Occasions & Clothes', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'They ___ checking the system right now.', options: ['are', 'is', 'am', 'do'], correctAnswer: 'are', explanation: 'Use "are" with plural subjects in present continuous.' },
+            { id: '5-3', unit: 5, topic: 'Special Occasions & Clothes', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'He ___ (wear) safety shoes every day.', options: ['wears', 'is wearing', 'wear', 'wearing'], correctAnswer: 'wears', explanation: '"Every day" implies a routine, so use present simple.' },
+            { id: '5-4', unit: 5, topic: 'Special Occasions & Clothes', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'Look! The machine ___ (run) very fast.', options: ['is running', 'runs', 'running', 'run'], correctAnswer: 'is running', explanation: '"Look!" implies action happening now, so use present continuous.' },
+            { id: '5-5', unit: 5, topic: 'Special Occasions & Clothes', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'What color ___ your gloves?', options: ['are', 'is', 'do', 'does'], correctAnswer: 'are', explanation: '"Gloves" is plural, so use "are".' },
+            { id: '5-6', unit: 5, topic: 'Special Occasions & Clothes', type: 'understanding', careerField: 'HVAC', questionText: 'Why ___ you wearing a jacket in the server room?', options: ['are', 'do', 'is', 'does'], correctAnswer: 'are', explanation: 'Present continuous question: "are + subject + verb-ing".' },
+            { id: '5-7', unit: 5, topic: 'Special Occasions & Clothes', type: 'understanding', careerField: 'Mechatronics', questionText: 'I usually wear jeans, but today I ___ uniform trousers.', options: ['am wearing', 'wear', 'wears', 'wearing'], correctAnswer: 'am wearing', explanation: 'Contrast a routine (present simple) with a temporary action today (present continuous).' },
+            { id: '5-8', unit: 5, topic: 'Special Occasions & Clothes', type: 'understanding', careerField: 'Automation', questionText: 'A yellow hard hat is used for ___.', options: ['protecting the head', 'keeping warm', 'looking smart', 'listening to music'], correctAnswer: 'protecting the head', explanation: 'Hard hats are safety equipment for the head.' },
+            { id: '5-9', unit: 5, topic: 'Special Occasions & Clothes', type: 'understanding', careerField: 'IT', questionText: 'Which item protects your hands?', options: ['Gloves', 'Boots', 'Helmet', 'Goggles'], correctAnswer: 'Gloves', explanation: 'Gloves are worn on the hands.' },
+            { id: '5-10', unit: 5, topic: 'Special Occasions & Clothes', type: 'understanding', careerField: 'HVAC', questionText: 'He isn\'t ___ his safety boots today.', options: ['wearing', 'wear', 'wears', 'worn'], correctAnswer: 'wearing', explanation: 'Present continuous uses the -ing form of the verb.' },
+            { id: '5-11', unit: 5, topic: 'Special Occasions & Clothes', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the clothing to the body part.', pairs: [{left: 'Helmet', right: 'Head'}, {left: 'Gloves', right: 'Hands'}, {left: 'Boots', right: 'Feet'}, {left: 'Goggles', right: 'Eyes'}], explanation: 'Safety gear protects specific parts of the body.' },
+            { id: '5-12', unit: 5, topic: 'Special Occasions & Clothes', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the colour to the common safety item.', pairs: [{left: 'Yellow', right: 'Hard hat'}, {left: 'Orange', right: 'Reflective vest'}, {left: 'Clear', right: 'Safety glasses'}, {left: 'Black', right: 'Steel-toe boots'}], explanation: 'Safety equipment often uses standard high-visibility colors.' },
+            { id: '5-13', unit: 5, topic: 'Special Occasions & Clothes', type: 'matching', level: 'understanding', careerField: 'IT', questionText: 'Match the tense to the usage.', pairs: [{left: 'Present Simple', right: 'Routine'}, {left: 'Present Continuous', right: 'Happening right now'}, {left: 'Always', right: 'Present Simple clue'}, {left: 'At the moment', right: 'Present Continuous clue'}], explanation: 'Understand when to use different present tenses.' },
+            { id: '5-14', unit: 5, topic: 'Special Occasions & Clothes', type: 'matching', level: 'understanding', careerField: 'HVAC', questionText: 'Match the sentence half.', pairs: [{left: 'I usually wear a t-shirt', right: 'but today I am wearing a coat.'}, {left: 'She is checking the AC', right: 'right now.'}, {left: 'They always wear', right: 'gloves when working.'}, {left: 'He isn\'t wearing', right: 'his safety helmet!'}], explanation: 'Match clauses to form correct tense sentences.' },
+            { id: '5-15', unit: 5, topic: 'Special Occasions & Clothes', type: 'matching', level: 'application', careerField: 'Mechatronics', questionText: 'Match the event to the attire.', pairs: [{left: 'Workshop day', right: 'Overalls and boots'}, {left: 'Job interview', right: 'Suit and tie'}, {left: 'Company party', right: 'Casual dress'}, {left: 'Clean room', right: 'Hazmat suit'}], explanation: 'Different technical occasions require different clothes.' },
+            { id: '5-16', unit: 5, topic: 'Special Occasions & Clothes', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'The engineers ___ (be) discussing the new project right now.', correctAnswer: 'are', explanation: 'Use "are" for plural subjects in present continuous.' },
+            { id: '5-17', unit: 5, topic: 'Special Occasions & Clothes', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'Listen! The server ___ (make) a strange noise.', correctAnswer: 'is making', explanation: '"Listen!" implies happening now.' },
+            { id: '5-18', unit: 5, topic: 'Special Occasions & Clothes', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'I usually finish at 5, but today I ___ (work) late.', correctAnswer: 'am working', explanation: 'A temporary action today uses present continuous.' },
+            { id: '5-19', unit: 5, topic: 'Special Occasions & Clothes', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'You must wear a safety ___ on your head in the factory.', correctAnswer: 'helmet', explanation: 'A helmet protects the head.' },
+            { id: '5-20', unit: 5, topic: 'Special Occasions & Clothes', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'She ___ (not wear) her safety glasses at the moment.', correctAnswer: 'isn\'t wearing', explanation: 'Negative present continuous for "she" is "isn\'t wearing".' },
+
+            // UNIT 6: Vacation & Past Activities (101-120)
+            { id: '6-1', unit: 6, topic: 'Vacation & Past Activities', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I ___ at the office yesterday.', options: ['was', 'were', 'am', 'is'], correctAnswer: 'was', explanation: 'Use "was" for past simple with I/he/she/it.' },
+            { id: '6-2', unit: 6, topic: 'Vacation & Past Activities', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'They ___ in the training course last week.', options: ['were', 'was', 'are', 'be'], correctAnswer: 'were', explanation: 'Use "were" for past simple with you/we/they.' },
+            { id: '6-3', unit: 6, topic: 'Vacation & Past Activities', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'He ___ fix the machine yesterday because it was too broken.', options: ['couldn\'t', 'can\'t', 'wasn\'t', 'didn\'t'], correctAnswer: 'couldn\'t', explanation: '"Couldn\'t" is the past tense of "cannot" (ability).' },
+            { id: '6-4', unit: 6, topic: 'Vacation & Past Activities', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'We ___ a robot factory last month.', options: ['visited', 'visit', 'visiting', 'visits'], correctAnswer: 'visited', explanation: 'Add "-ed" to regular verbs in the past simple.' },
+            { id: '6-5', unit: 6, topic: 'Vacation & Past Activities', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: '___ you finish the software update last night?', options: ['Did', 'Do', 'Were', 'Was'], correctAnswer: 'Did', explanation: 'Use "Did" to make questions in the past simple.' },
+            { id: '6-6', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'HVAC', questionText: 'I ___ (not clean) the filters yesterday.', options: ['didn\'t clean', 'don\'t clean', 'didn\'t cleaned', 'wasn\'t clean'], correctAnswer: 'didn\'t clean', explanation: 'Negative past simple is "didn\'t + base verb".' },
+            { id: '6-7', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'Mechatronics', questionText: 'Where ___ you go for your technical trip?', options: ['did', 'do', 'were', 'was'], correctAnswer: 'did', explanation: 'Past simple question with a main verb uses "did".' },
+            { id: '6-8', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'Automation', questionText: 'The project ___ very successful.', options: ['was', 'were', 'did', 'had'], correctAnswer: 'was', explanation: '"Project" is singular, so use "was".' },
+            { id: '6-9', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'IT', questionText: 'They repaired the server two days ___.', options: ['ago', 'last', 'yesterday', 'past'], correctAnswer: 'ago', explanation: 'Use "ago" to show how far back in the past an event happened.' },
+            { id: '6-10', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'HVAC', questionText: 'What did you do on your vacation?', options: ['I traveled to Japan.', 'I am traveling to Japan.', 'I travel to Japan.', 'I travels to Japan.'], correctAnswer: 'I traveled to Japan.', explanation: 'The answer must be in the past simple tense.' },
+            { id: '6-11', unit: 6, topic: 'Vacation & Past Activities', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the present verb to its past form.', pairs: [{left: 'Is', right: 'Was'}, {left: 'Are', right: 'Were'}, {left: 'Can', right: 'Could'}, {left: 'Work', right: 'Worked'}], explanation: 'These are common past tense forms.' },
+            { id: '6-12', unit: 6, topic: 'Vacation & Past Activities', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the time word to the tense.', pairs: [{left: 'Yesterday', right: 'Past Simple'}, {left: 'Now', right: 'Present Continuous'}, {left: 'Every day', right: 'Present Simple'}, {left: 'Last week', right: 'Past Simple'}], explanation: 'Time expressions dictate the verb tense.' },
+            { id: '6-13', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'IT', questionText: 'Match the question to the answer.', pairs: [{left: 'Did you fix it?', right: 'Yes, I did.'}, {left: 'Was it broken?', right: 'Yes, it was.'}, {left: 'Where did you go?', right: 'To the server room.'}, {left: 'Could you ping the router?', right: 'No, I couldn\'t.'}], explanation: 'Match auxiliary verbs in questions and short answers.' },
+            { id: '6-14', unit: 6, topic: 'Vacation & Past Activities', type: 'understanding', careerField: 'HVAC', questionText: 'Match the base verb to its regular past form.', pairs: [{left: 'Repair', right: 'Repaired'}, {left: 'Clean', right: 'Cleaned'}, {left: 'Install', right: 'Installed'}, {left: 'Test', right: 'Tested'}], explanation: 'Regular verbs take -ed in the past simple.' },
+            { id: '6-15', unit: 6, topic: 'Vacation & Past Activities', type: 'application', careerField: 'Mechatronics', questionText: 'Match the activity to the trip type.', pairs: [{left: 'Relaxing on a beach', right: 'Vacation'}, {left: 'Learning new software', right: 'Training Course'}, {left: 'Seeing robots made', right: 'Factory Visit'}, {left: 'Fixing machines in another city', right: 'Business Trip'}], explanation: 'Different trips have different purposes.' },
+            { id: '6-16', unit: 6, topic: 'Vacation & Past Activities', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'The machines ___ (be) turned off last night.', correctAnswer: 'were', explanation: 'Past simple of "be" for plural subjects is "were".' },
+            { id: '6-17', unit: 6, topic: 'Vacation & Past Activities', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'I ___ (install) the new operating system yesterday.', correctAnswer: 'installed', explanation: 'Add -ed for past simple of regular verbs.' },
+            { id: '6-18', unit: 6, topic: 'Vacation & Past Activities', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'He ___ (not work) on Saturday because it was a holiday.', correctAnswer: 'didn\'t work', explanation: 'Negative past simple is didn\'t + base verb.' },
+            { id: '6-19', unit: 6, topic: 'Vacation & Past Activities', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'We visited the automation plant two days ___.', correctAnswer: 'ago', explanation: 'Use "ago" to indicate time in the past.' },
+            { id: '6-20', unit: 6, topic: 'Vacation & Past Activities', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: '___ you clean the workshop yesterday?', correctAnswer: 'Did', explanation: 'Use "Did" to form past simple questions.' },
+
+            // UNIT 7: Daily Activities & Personality (121-140)
+            { id: '7-1', unit: 7, topic: 'Daily Activities & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'She likes ___ code.', options: ['writing', 'write', 'writes', 'wrote'], correctAnswer: 'writing', explanation: 'Use verb-ing after "like".' },
+            { id: '7-2', unit: 7, topic: 'Daily Activities & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'I want ___ an HVAC engineer.', options: ['to be', 'being', 'be', 'am'], correctAnswer: 'to be', explanation: 'Use "to + verb" after "want".' },
+            { id: '7-3', unit: 7, topic: 'Daily Activities & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'A ___ person doesn\'t make mistakes easily.', options: ['careful', 'lazy', 'rude', 'funny'], correctAnswer: 'careful', explanation: 'Careful means paying attention to avoid mistakes.' },
+            { id: '7-4', unit: 7, topic: 'Daily Activities & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'He works 10 hours a day. He is very ___.', options: ['hard-working', 'lazy', 'shy', 'stupid'], correctAnswer: 'hard-working', explanation: 'Working a lot means you are hard-working.' },
+            { id: '7-5', unit: 7, topic: 'Daily Activities & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'They ___ (check) emails right now.', options: ['are checking', 'check', 'checks', 'checked'], correctAnswer: 'are checking', explanation: '"Right now" means present continuous.' },
+            { id: '7-6', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'HVAC', questionText: 'He ___ (start) work at 8 AM every day.', options: ['starts', 'is starting', 'start', 'started'], correctAnswer: 'starts', explanation: '"Every day" implies present simple routine.' },
+            { id: '7-7', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'Mechatronics', questionText: 'Teamwork is important because we need to ___ together.', options: ['work', 'working', 'works', 'worked'], correctAnswer: 'work', explanation: 'After "need to", use the base verb.' },
+            { id: '7-8', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'Automation', questionText: 'My manager is ___. She always says hello to everyone.', options: ['friendly', 'rude', 'lazy', 'angry'], correctAnswer: 'friendly', explanation: 'Saying hello to everyone shows a friendly personality.' },
+            { id: '7-9', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'IT', questionText: 'I don\'t mind ___ late if we have a deadline.', options: ['working', 'work', 'to work', 'works'], correctAnswer: 'working', explanation: 'Use verb-ing after "don\'t mind".' },
+            { id: '7-10', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'HVAC', questionText: 'What is your daily routine?', options: ['I wake up, eat breakfast, and go to work.', 'I am waking up now.', 'I woke up late yesterday.', 'I will wake up at 6.'], correctAnswer: 'I wake up, eat breakfast, and go to work.', explanation: 'Routines are expressed in the present simple.' },
+            { id: '7-11', unit: 7, topic: 'Daily Activities & Personality', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the personality adjective to its opposite.', pairs: [{left: 'Hard-working', right: 'Lazy'}, {left: 'Friendly', right: 'Rude'}, {left: 'Careful', right: 'Careless'}, {left: 'Quiet', right: 'Talkative'}], explanation: 'Knowing antonyms helps understand adjectives.' },
+            { id: '7-12', unit: 7, topic: 'Daily Activities & Personality', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the verb pattern.', pairs: [{left: 'Like', right: '+ V-ing'}, {left: 'Want', right: '+ to V'}, {left: 'Enjoy', right: '+ V-ing'}, {left: 'Need', right: '+ to V'}], explanation: 'Certain verbs are followed by gerunds, others by infinitives.' },
+            { id: '7-13', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'IT', questionText: 'Match the trait to the job requirement.', pairs: [{left: 'Careful', right: 'Checking code'}, {left: 'Friendly', right: 'IT Support Helpdesk'}, {left: 'Hard-working', right: 'Long server migrations'}, {left: 'Creative', right: 'UI Design'}], explanation: 'Different IT roles require different personality traits.' },
+            { id: '7-14', unit: 7, topic: 'Daily Activities & Personality', type: 'understanding', careerField: 'HVAC', questionText: 'Match the daily routine action.', pairs: [{left: 'Arrive at 8', right: 'Clock in'}, {left: 'Check tools', right: 'Morning prep'}, {left: 'Eat at 12', right: 'Lunch break'}, {left: 'Leave at 5', right: 'Clock out'}], explanation: 'These are standard parts of a daily work routine.' },
+            { id: '7-15', unit: 7, topic: 'Daily Activities & Personality', type: 'application', careerField: 'Mechatronics', questionText: 'Match the sentence half.', pairs: [{left: 'I want to', right: 'learn robotics.'}, {left: 'She enjoys', right: 'building circuits.'}, {left: 'He is very', right: 'careful with tools.'}, {left: 'They usually', right: 'start work early.'}], explanation: 'Apply grammar rules to complete sentences.' },
+            { id: '7-16', unit: 7, topic: 'Daily Activities & Personality', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'He is a ___ (not lazy) worker. He does everything fast.', correctAnswer: 'hard-working', explanation: 'The opposite of lazy in a professional context is hard-working.' },
+            { id: '7-17', unit: 7, topic: 'Daily Activities & Personality', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'Do you want ___ (learn) about cybersecurity?', correctAnswer: 'to learn', explanation: 'Use "to + verb" after "want".' },
+            { id: '7-18', unit: 7, topic: 'Daily Activities & Personality', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'She enjoys ___ (repair) old air conditioners.', correctAnswer: 'repairing', explanation: 'Use verb-ing after "enjoy".' },
+            { id: '7-19', unit: 7, topic: 'Daily Activities & Personality', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'Be ___ (adjective) when you hold that sharp knife!', correctAnswer: 'careful', explanation: 'Careful is the adjective for paying attention to danger.' },
+            { id: '7-20', unit: 7, topic: 'Daily Activities & Personality', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'The team ___ (have) a meeting right now.', correctAnswer: 'is having', explanation: 'Present continuous for "team" (singular unit) is "is having".' },
+
+            // UNIT 8: Hobbies & Interests (141-160)
+            { id: '8-1', unit: 8, topic: 'Hobbies & Interests', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I was ___ a video game when you called.', options: ['playing', 'play', 'played', 'plays'], correctAnswer: 'playing', explanation: 'Past continuous uses "was/were + verb-ing".' },
+            { id: '8-2', unit: 8, topic: 'Hobbies & Interests', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'While I ___ fixing the AC, the phone rang.', options: ['was', 'were', 'am', 'did'], correctAnswer: 'was', explanation: 'Use "was" with I in past continuous.' },
+            { id: '8-3', unit: 8, topic: 'Hobbies & Interests', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'They were ___ a new robot yesterday afternoon.', options: ['designing', 'design', 'designed', 'designs'], correctAnswer: 'designing', explanation: 'Past continuous requires verb-ing.' },
+            { id: '8-4', unit: 8, topic: 'Hobbies & Interests', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'What were you ___ at 8 PM last night?', options: ['doing', 'do', 'did', 'done'], correctAnswer: 'doing', explanation: 'Past continuous question form.' },
+            { id: '8-5', unit: 8, topic: 'Hobbies & Interests', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'My hobby is ___ apps in my free time.', options: ['coding', 'code', 'coded', 'to code'], correctAnswer: 'coding', explanation: 'Gerunds (verb-ing) are often used to name hobbies.' },
+            { id: '8-6', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'HVAC', questionText: 'I went ___ last weekend.', options: ['fishing', 'fish', 'to fish', 'fished'], correctAnswer: 'fishing', explanation: 'Use "go + verb-ing" for many recreational activities.' },
+            { id: '8-7', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'Mechatronics', questionText: 'When the power went out, we ___ testing the circuit.', options: ['were', 'was', 'are', 'did'], correctAnswer: 'were', explanation: 'Use "were" with "we" in past continuous.' },
+            { id: '8-8', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'Automation', questionText: 'I ___ (play) football when I broke my leg.', options: ['was playing', 'played', 'play', 'am playing'], correctAnswer: 'was playing', explanation: 'Past continuous for a long action interrupted by a short action.' },
+            { id: '8-9', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'IT', questionText: '___ you watching TV when the system crashed?', options: ['Were', 'Was', 'Did', 'Are'], correctAnswer: 'Were', explanation: 'Use "Were" for "you" in past continuous questions.' },
+            { id: '8-10', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'HVAC', questionText: 'Which sentence is correct?', options: ['While I was working, he arrived.', 'While I working, he arrive.', 'When I was work, he arrived.', 'While I was working, he was arrive.'], correctAnswer: 'While I was working, he arrived.', explanation: '"While" + past continuous, followed by past simple.' },
+            { id: '8-11', unit: 8, topic: 'Hobbies & Interests', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the sport to the verb.', pairs: [{left: 'Football', right: 'Play'}, {left: 'Yoga', right: 'Do'}, {left: 'Running', right: 'Go'}, {left: 'Chess', right: 'Play'}], explanation: 'Play for games, Go for -ing activities, Do for exercises.' },
+            { id: '8-12', unit: 8, topic: 'Hobbies & Interests', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the grammar term.', pairs: [{left: 'Past Simple', right: 'Short, finished action'}, {left: 'Past Continuous', right: 'Long, in-progress action'}, {left: 'When', right: 'Often used before Past Simple'}, {left: 'While', right: 'Often used before Past Continuous'}], explanation: 'Understand the difference between past simple and continuous.' },
+            { id: '8-13', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'IT', questionText: 'Match the technical hobby to its activity.', pairs: [{left: 'Coding', right: 'Writing software'}, {left: 'Robotics', right: 'Building small machines'}, {left: 'Electronics', right: 'Soldering circuits'}, {left: '3D Printing', right: 'Making plastic models'}], explanation: 'Many IT students have technical hobbies.' },
+            { id: '8-14', unit: 8, topic: 'Hobbies & Interests', type: 'understanding', careerField: 'HVAC', questionText: 'Match the sentence half.', pairs: [{left: 'While I was sleeping', right: 'the alarm rang.'}, {left: 'When she opened the door', right: 'we were watching TV.'}, {left: 'They were studying', right: 'when the lights went out.'}, {left: 'I was reading', right: 'while he was cooking.'}], explanation: 'Match clauses using when and while.' },
+            { id: '8-15', unit: 8, topic: 'Hobbies & Interests', type: 'application', careerField: 'Mechatronics', questionText: 'Match the hobby to the career skill it builds.', pairs: [{left: 'Playing video games', right: 'Hand-eye coordination'}, {left: 'Fixing old cars', right: 'Mechanical skills'}, {left: 'Building computers', right: 'Hardware knowledge'}, {left: 'Writing a blog', right: 'Communication skills'}], explanation: 'Hobbies often translate to career skills.' },
+            { id: '8-16', unit: 8, topic: 'Hobbies & Interests', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'I ___ (read) a manual when the boss walked in.', correctAnswer: 'was reading', explanation: 'Use past continuous for the long background action.' },
+            { id: '8-17', unit: 8, topic: 'Hobbies & Interests', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'While we ___ (test) the software, we found a bug.', correctAnswer: 'were testing', explanation: 'Use past continuous after "while".' },
+            { id: '8-18', unit: 8, topic: 'Hobbies & Interests', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'She ___ (play) tennis every weekend when she was younger.', correctAnswer: 'played', explanation: 'Use past simple for past habits.' },
+            { id: '8-19', unit: 8, topic: 'Hobbies & Interests', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'They went ___ (swim) in the lake yesterday.', correctAnswer: 'swimming', explanation: 'Use "go + verb-ing".' },
+            { id: '8-20', unit: 8, topic: 'Hobbies & Interests', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'What ___ you doing at 10 AM?', correctAnswer: 'were', explanation: 'Use "were" to form the past continuous question.' },
+
+            // UNIT 9: Future Plans (161-180)
+            { id: '9-1', unit: 9, topic: 'Future Plans', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I ___ graduate next year.', options: ['will', 'am', 'do', 'going'], correctAnswer: 'will', explanation: '"Will" is used for future predictions or facts.' },
+            { id: '9-2', unit: 9, topic: 'Future Plans', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'She is ___ to study engineering.', options: ['going', 'will', 'go', 'goes'], correctAnswer: 'going', explanation: 'Use "going to" for planned future intentions.' },
+            { id: '9-3', unit: 9, topic: 'Future Plans', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'We don\'t have ___ time left to finish the project.', options: ['much', 'many', 'a few', 'few'], correctAnswer: 'much', explanation: '"Time" is uncountable.' },
+            { id: '9-4', unit: 9, topic: 'Future Plans', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'I need a ___ dollars to buy this sensor.', options: ['few', 'little', 'much', 'many'], correctAnswer: 'few', explanation: '"Dollars" is countable, so use "a few".' },
+            { id: '9-5', unit: 9, topic: 'Future Plans', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'There is only a ___ water in the bottle.', options: ['little', 'few', 'many', 'lot'], correctAnswer: 'little', explanation: '"Water" is uncountable, so use "a little".' },
+            { id: '9-6', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'HVAC', questionText: 'What are you ___ do after you graduate?', options: ['going to', 'will', 'going', 'to go'], correctAnswer: 'going to', explanation: 'Question about future plans uses "are you going to".' },
+            { id: '9-7', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'Mechatronics', questionText: 'I think robots ___ do all dangerous jobs in the future.', options: ['will', 'are going to', 'do', 'are'], correctAnswer: 'will', explanation: '"I think" often introduces a prediction with "will".' },
+            { id: '9-8', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'Automation', questionText: 'We have a ___ of cables in the storage room.', options: ['lot', 'few', 'much', 'many'], correctAnswer: 'lot', explanation: 'The phrase is "a lot of".' },
+            { id: '9-9', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'IT', questionText: 'He isn\'t ___ to apply for the IT job.', options: ['going', 'will', 'go', 'goes'], correctAnswer: 'going', explanation: 'Negative future plan uses "isn\'t going to".' },
+            { id: '9-10', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'HVAC', questionText: 'Will you help me lift this heavy AC unit?', options: ['Yes, I will.', 'Yes, I am going to.', 'Yes, I do.', 'Yes, I can.'], correctAnswer: 'Yes, I will.', explanation: 'Short answer matches the auxiliary verb in the question.' },
+            { id: '9-11', unit: 9, topic: 'Future Plans', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the future form to its use.', pairs: [{left: 'Will', right: 'Prediction / Quick decision'}, {left: 'Going to', right: 'Plan / Intention'}, {left: 'I think I will', right: 'Uncertain future'}, {left: 'I am going to', right: 'Certain plan'}], explanation: 'Will and Going to have different nuances.' },
+            { id: '9-12', unit: 9, topic: 'Future Plans', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the quantifier to the noun type.', pairs: [{left: 'A few', right: 'Countable'}, {left: 'A little', right: 'Uncountable'}, {left: 'Many', right: 'Countable (plurals)'}, {left: 'Much', right: 'Uncountable (negatives/questions)'}], explanation: 'Quantifiers match specific types of nouns.' },
+            { id: '9-13', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'IT', questionText: 'Match the career plan to the action.', pairs: [{left: 'Want to be a programmer', right: 'Going to study computer science'}, {left: 'Want to be a manager', right: 'Going to take a business course'}, {left: 'Want to work abroad', right: 'Going to learn English'}, {left: 'Want to fix networks', right: 'Going to get Cisco certified'}], explanation: 'Plans require logical actions.' },
+            { id: '9-14', unit: 9, topic: 'Future Plans', type: 'understanding', careerField: 'HVAC', questionText: 'Match the sentence half.', pairs: [{left: 'I will help', right: 'you carry that box.'}, {left: 'She is going to', right: 'start a new job next week.'}, {left: 'We have a lot', right: 'of work to do.'}, {left: 'There is a little', right: 'oil left in the machine.'}], explanation: 'Complete the sentences grammatically.' },
+            { id: '9-15', unit: 9, topic: 'Future Plans', type: 'application', careerField: 'Mechatronics', questionText: 'Match the student to their future plan.', pairs: [{left: 'Loves robots', right: 'Will study Mechatronics'}, {left: 'Loves wires', right: 'Will become an Electrician'}, {left: 'Loves coding', right: 'Will be a Software Engineer'}, {left: 'Loves cooling systems', right: 'Will be an HVAC tech'}], explanation: 'Interests lead to future career paths.' },
+            { id: '9-16', unit: 9, topic: 'Future Plans', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'I think it ___ (future) rain tomorrow.', correctAnswer: 'will', explanation: 'Use "will" for predictions.' },
+            { id: '9-17', unit: 9, topic: 'Future Plans', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'They ___ (plan) to launch the new app in December.', correctAnswer: 'are going', explanation: 'Use "are going" with "to launch" for a plan.' },
+            { id: '9-18', unit: 9, topic: 'Future Plans', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'We only have a ___ tools here. We need more.', correctAnswer: 'few', explanation: '"Tools" are countable, use "a few".' },
+            { id: '9-19', unit: 9, topic: 'Future Plans', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'There is a ___ of dust inside this old motor.', correctAnswer: 'lot', explanation: 'The phrase is "a lot of".' },
+            { id: '9-20', unit: 9, topic: 'Future Plans', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'I ___ (decision) answer the phone! It is ringing.', correctAnswer: 'will', explanation: 'Use "will" for spontaneous decisions.' },
+
+            // UNIT 10: Appearance & Personality (181-200)
+            { id: '10-1', unit: 10, topic: 'Appearance & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'This laptop is ___ than the old one.', options: ['faster', 'fast', 'fastest', 'more fast'], correctAnswer: 'faster', explanation: 'Add -er to short adjectives for comparatives.' },
+            { id: '10-2', unit: 10, topic: 'Appearance & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'This AC unit is the ___ in the building.', options: ['biggest', 'bigger', 'big', 'most big'], correctAnswer: 'biggest', explanation: 'Add -est to short adjectives for superlatives.' },
+            { id: '10-3', unit: 10, topic: 'Appearance & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'A robot is ___ expensive than a simple machine.', options: ['more', 'most', 'much', 'many'], correctAnswer: 'more', explanation: 'Use "more" with long adjectives like expensive.' },
+            { id: '10-4', unit: 10, topic: 'Appearance & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'My multimeter is as ___ as yours.', options: ['good', 'better', 'best', 'more good'], correctAnswer: 'good', explanation: 'Use the base adjective between "as ... as".' },
+            { id: '10-5', unit: 10, topic: 'Appearance & Personality', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'He is the ___ careful worker in the team.', options: ['most', 'more', 'much', 'many'], correctAnswer: 'most', explanation: 'Use "most" for superlatives of long adjectives.' },
+            { id: '10-6', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'HVAC', questionText: 'Which is ___, Copper wire or Aluminum wire?', options: ['better', 'good', 'best', 'more good'], correctAnswer: 'better', explanation: '"Better" is the comparative of "good".' },
+            { id: '10-7', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'Mechatronics', questionText: 'This software is ___ difficult to learn than the old one.', options: ['more', 'much', 'most', 'very'], correctAnswer: 'more', explanation: 'Use "more" for comparatives of long adjectives.' },
+            { id: '10-8', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'Automation', questionText: 'This is the ___ (bad) mistake I have ever made.', options: ['worst', 'worse', 'baddest', 'most bad'], correctAnswer: 'worst', explanation: '"Worst" is the superlative form of "bad".' },
+            { id: '10-9', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'IT', questionText: 'The new server isn\'t as loud ___ the old server.', options: ['as', 'than', 'to', 'for'], correctAnswer: 'as', explanation: 'The structure is "as + adjective + as".' },
+            { id: '10-10', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'HVAC', questionText: 'Water cooling is usually ___ than air cooling.', options: ['quieter', 'quietest', 'more quiet', 'most quiet'], correctAnswer: 'quieter', explanation: 'Quiet takes -er in the comparative form.' },
+            { id: '10-11', unit: 10, topic: 'Appearance & Personality', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the adjective to its comparative.', pairs: [{left: 'Fast', right: 'Faster'}, {left: 'Good', right: 'Better'}, {left: 'Expensive', right: 'More expensive'}, {left: 'Bad', right: 'Worse'}], explanation: 'Different rules apply to different adjectives.' },
+            { id: '10-12', unit: 10, topic: 'Appearance & Personality', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the adjective to its superlative.', pairs: [{left: 'Heavy', right: 'Heaviest'}, {left: 'Reliable', right: 'Most reliable'}, {left: 'Small', right: 'Smallest'}, {left: 'Good', right: 'Best'}], explanation: 'Superlatives compare three or more things.' },
+            { id: '10-13', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'IT', questionText: 'Match the comparison.', pairs: [{left: 'As fast', right: 'as a bullet'}, {left: 'Faster', right: 'than a car'}, {left: 'The fastest', right: 'in the world'}, {left: 'Not as fast', right: 'as light'}], explanation: 'Match comparative phrases correctly.' },
+            { id: '10-14', unit: 10, topic: 'Appearance & Personality', type: 'understanding', careerField: 'HVAC', questionText: 'Match the object with its likely description.', pairs: [{left: 'Industrial Chiller', right: 'The largest machine'}, {left: 'Portable Fan', right: 'The lightest item'}, {left: 'Fiber Optic', right: 'The fastest cable'}, {left: 'Old computer', right: 'The slowest device'}], explanation: 'Technical objects have distinct characteristics.' },
+            { id: '10-15', unit: 10, topic: 'Appearance & Personality', type: 'application', careerField: 'Mechatronics', questionText: 'Match the personality trait to the situation.', pairs: [{left: 'Most careful', right: 'Checking safety valves'}, {left: 'Most creative', right: 'Designing UI'}, {left: 'Most patient', right: 'Debugging code'}, {left: 'Most hard-working', right: 'Working 12-hour shifts'}], explanation: 'Different tasks require different best traits.' },
+            { id: '10-16', unit: 10, topic: 'Appearance & Personality', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'My phone is ___ (heavy) than your phone.', correctAnswer: 'heavier', explanation: 'Change y to i and add -er.' },
+            { id: '10-17', unit: 10, topic: 'Appearance & Personality', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'This is the ___ (good) software I have ever used.', correctAnswer: 'best', explanation: 'The superlative of good is best.' },
+            { id: '10-18', unit: 10, topic: 'Appearance & Personality', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'A smartphone is ___ (expensive) than a basic calculator.', correctAnswer: 'more expensive', explanation: 'Use "more" for long adjectives.' },
+            { id: '10-19', unit: 10, topic: 'Appearance & Personality', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'The new robot is not as fast ___ the old one.', correctAnswer: 'as', explanation: 'Use "as ... as" for equal comparisons.' },
+            { id: '10-20', unit: 10, topic: 'Appearance & Personality', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'Safety is the ___ (important) thing in a factory.', correctAnswer: 'most important', explanation: 'Superlative of long adjectives uses "most".' },
+
+            // UNIT 11: Technology (201-220)
+            { id: '11-1', unit: 11, topic: 'Technology', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I have ___ installed the new operating system.', options: ['just', 'yet', 'since', 'for'], correctAnswer: 'just', explanation: '"Just" means a very short time ago.' },
+            { id: '11-2', unit: 11, topic: 'Technology', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'She hasn\'t checked the thermostat ___.', options: ['yet', 'already', 'just', 'since'], correctAnswer: 'yet', explanation: '"Yet" is used in negative present perfect sentences at the end.' },
+            { id: '11-3', unit: 11, topic: 'Technology', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'We have used this robot ___ 2015.', options: ['since', 'for', 'just', 'already'], correctAnswer: 'since', explanation: 'Use "since" with a specific point in time.' },
+            { id: '11-4', unit: 11, topic: 'Technology', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'They have worked here ___ five years.', options: ['for', 'since', 'yet', 'already'], correctAnswer: 'for', explanation: 'Use "for" with a duration or period of time.' },
+            { id: '11-5', unit: 11, topic: 'Technology', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'Have you ___ the new firewall?', options: ['configured', 'configure', 'configures', 'configuring'], correctAnswer: 'configured', explanation: 'Present perfect uses "have/has + past participle (V3)".' },
+            { id: '11-6', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'HVAC', questionText: 'He has ___ fixed the leak. He finished 5 minutes ago.', options: ['already', 'yet', 'since', 'for'], correctAnswer: 'already', explanation: '"Already" means an action is finished earlier than expected.' },
+            { id: '11-7', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'Mechatronics', questionText: '___ you ever programmed a microcontroller?', options: ['Have', 'Has', 'Did', 'Do'], correctAnswer: 'Have', explanation: 'Use "Have" for "you" in present perfect questions.' },
+            { id: '11-8', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'Automation', questionText: 'The machine has been broken ___ Monday.', options: ['since', 'for', 'already', 'yet'], correctAnswer: 'since', explanation: 'Monday is a specific point in time.' },
+            { id: '11-9', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'IT', questionText: 'Which sentence is correct?', options: ['I have already sent the email.', 'I already have sent the email.', 'I have sent the email already.', 'Both A and C are correct.'], correctAnswer: 'Both A and C are correct.', explanation: 'Already can go mid-sentence or at the end.' },
+            { id: '11-10', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'HVAC', questionText: 'I haven\'t seen a VRF system ___.', options: ['before', 'just', 'already', 'since'], correctAnswer: 'before', explanation: '"Before" is used at the end of present perfect sentences meaning "until now".' },
+            { id: '11-11', unit: 11, topic: 'Technology', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the word to its usage.', pairs: [{left: 'Since', right: 'Point in time (2020)'}, {left: 'For', right: 'Period of time (3 years)'}, {left: 'Yet', right: 'End of negative/question'}, {left: 'Just', right: 'Very recent action'}], explanation: 'Time markers follow specific rules in present perfect.' },
+            { id: '11-12', unit: 11, topic: 'Technology', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the device to its function.', pairs: [{left: 'Sensor', right: 'Detects changes'}, {left: 'Controller', right: 'Processes logic'}, {left: 'Actuator', right: 'Creates movement'}, {left: 'Router', right: 'Directs network traffic'}], explanation: 'Know the basic functions of technological devices.' },
+            { id: '11-13', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'IT', questionText: 'Match the verb to its past participle.', pairs: [{left: 'Install', right: 'Installed'}, {left: 'Write', right: 'Written'}, {left: 'Build', right: 'Built'}, {left: 'Buy', right: 'Bought'}], explanation: 'Present perfect requires the V3 form.' },
+            { id: '11-14', unit: 11, topic: 'Technology', type: 'understanding', careerField: 'HVAC', questionText: 'Match the time expression.', pairs: [{left: 'Since', right: 'last week'}, {left: 'For', right: 'two months'}, {left: 'Already', right: 'finished early'}, {left: 'Yet', right: 'not finished'}], explanation: 'Match markers with appropriate phrases.' },
+            { id: '11-15', unit: 11, topic: 'Technology', type: 'application', careerField: 'Mechatronics', questionText: 'Match the problem to the tech device.', pairs: [{left: 'Too hot', right: 'Air Conditioner'}, {left: 'No internet', right: 'Router'}, {left: 'Robots won\'t move', right: 'Controller'}, {left: 'Cannot type', right: 'Keyboard'}], explanation: 'Devices solve specific technical problems.' },
+            { id: '11-16', unit: 11, topic: 'Technology', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'We have used this software ___ 3 years.', correctAnswer: 'for', explanation: 'Use "for" with a duration.' },
+            { id: '11-17', unit: 11, topic: 'Technology', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'I haven\'t finished coding the app ___.', correctAnswer: 'yet', explanation: 'Use "yet" at the end of a negative present perfect sentence.' },
+            { id: '11-18', unit: 11, topic: 'Technology', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'She has ___ (just) left the workshop.', correctAnswer: 'just', explanation: '"Just" goes between have/has and the past participle.' },
+            { id: '11-19', unit: 11, topic: 'Technology', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'They have been in the lab ___ 8:00 AM.', correctAnswer: 'since', explanation: 'Use "since" for a specific start time.' },
+            { id: '11-20', unit: 11, topic: 'Technology', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: '___ (Have) you ever seen a 3D printer working?', correctAnswer: 'Have', explanation: 'Use "Have" for "you" in questions.' },
+
+            // UNIT 12: Shopping (221-240)
+            { id: '12-1', unit: 12, topic: 'Shopping', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'I ___ a new monitor yesterday.', options: ['bought', 'have bought', 'buy', 'buys'], correctAnswer: 'bought', explanation: '"Yesterday" requires Past Simple.' },
+            { id: '12-2', unit: 12, topic: 'Shopping', type: 'multiple-choice', level: 'recognition', careerField: 'HVAC', questionText: 'We ___ already ordered the spare parts.', options: ['have', 'did', 'are', 'was'], correctAnswer: 'have', explanation: '"Already" requires Present Perfect (have + V3).' },
+            { id: '12-3', unit: 12, topic: 'Shopping', type: 'multiple-choice', level: 'recognition', careerField: 'Mechatronics', questionText: 'Do we have ___ sensors in stock?', options: ['any', 'some', 'much', 'a'], correctAnswer: 'any', explanation: 'Use "any" in questions for plural nouns.' },
+            { id: '12-4', unit: 12, topic: 'Shopping', type: 'multiple-choice', level: 'recognition', careerField: 'Automation', questionText: 'I bought ___ cables from the store.', options: ['some', 'any', 'much', 'a'], correctAnswer: 'some', explanation: 'Use "some" in affirmative sentences for plural nouns.' },
+            { id: '12-5', unit: 12, topic: 'Shopping', type: 'multiple-choice', level: 'recognition', careerField: 'IT', questionText: 'How ___ RAM do you need?', options: ['much', 'many', 'some', 'any'], correctAnswer: 'much', explanation: 'RAM is treated as uncountable.' },
+            { id: '12-6', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'HVAC', questionText: 'She ___ the receipt last week.', options: ['lost', 'has lost', 'loses', 'lose'], correctAnswer: 'lost', explanation: '"Last week" requires Past Simple.' },
+            { id: '12-7', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'Mechatronics', questionText: 'Oh no! I ___ my wallet! I can\'t pay.', options: ['have lost', 'lost', 'losing', 'lose'], correctAnswer: 'have lost', explanation: 'An action in the past with a present result (can\'t pay) uses Present Perfect.' },
+            { id: '12-8', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'Automation', questionText: 'We have ___ money left in the budget.', options: ['a lot of', 'many', 'a few', 'any'], correctAnswer: 'a lot of', explanation: '"Money" is uncountable, so use "a lot of".' },
+            { id: '12-9', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'IT', questionText: 'Did you ___ the new software license?', options: ['buy', 'bought', 'buying', 'buys'], correctAnswer: 'buy', explanation: 'After "Did", use the base verb.' },
+            { id: '12-10', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'HVAC', questionText: 'They ___ haven\'t delivered the compressor.', options: ['still', 'yet', 'already', 'just'], correctAnswer: 'still', explanation: '"Still" emphasizes an action expected to happen hasn\'t happened yet (goes before haven\'t).' },
+            { id: '12-11', unit: 12, topic: 'Shopping', type: 'matching', level: 'recognition', careerField: 'Mechatronics', questionText: 'Match the quantifier to the sentence type.', pairs: [{left: 'Some', right: 'Affirmative (+)'}, {left: 'Any', right: 'Negative/Question (-/?)'}, {left: 'Much', right: 'Uncountable'}, {left: 'Many', right: 'Countable'}], explanation: 'Rules for using quantifiers.' },
+            { id: '12-12', unit: 12, topic: 'Shopping', type: 'matching', level: 'recognition', careerField: 'Automation', questionText: 'Match the tense to the clue word.', pairs: [{left: 'Yesterday', right: 'Past Simple'}, {left: 'Already', right: 'Present Perfect'}, {left: 'Last year', right: 'Past Simple'}, {left: 'Since Monday', right: 'Present Perfect'}], explanation: 'Clue words dictate the tense.' },
+            { id: '12-13', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'IT', questionText: 'Match the shopping word to its meaning.', pairs: [{left: 'Receipt', right: 'Proof of purchase'}, {left: 'Discount', right: 'Lower price'}, {left: 'Customer', right: 'Person buying'}, {left: 'Refund', right: 'Money returned'}], explanation: 'Common shopping vocabulary.' },
+            { id: '12-14', unit: 12, topic: 'Shopping', type: 'understanding', careerField: 'HVAC', questionText: 'Match the component to what you ask for.', pairs: [{left: 'Copper wire', right: 'How many meters?'}, {left: 'Screws', right: 'How many pieces?'}, {left: 'Refrigerant gas', right: 'How many kilograms?'}, {left: 'Oil', right: 'How many liters?'}], explanation: 'Different items are measured differently.' },
+            { id: '12-15', unit: 12, topic: 'Shopping', type: 'application', careerField: 'Mechatronics', questionText: 'Match the dialogue.', pairs: [{left: 'Can I help you?', right: 'Yes, I am looking for a cable.'}, {left: 'How much is it?', right: 'It is 50 dollars.'}, {left: 'Here is your receipt.', right: 'Thank you.'}, {left: 'Do you have any sensors?', right: 'Yes, we have some.'}], explanation: 'Standard shopping conversation flows.' },
+            { id: '12-16', unit: 12, topic: 'Shopping', type: 'fill-blank', level: 'understanding', careerField: 'Automation', questionText: 'I bought ___ tools for the new project.', correctAnswer: 'some', explanation: 'Use "some" in positive sentences.' },
+            { id: '12-17', unit: 12, topic: 'Shopping', type: 'fill-blank', level: 'application', careerField: 'IT', questionText: 'Have you ___ (buy) the new keyboard yet?', correctAnswer: 'bought', explanation: 'Past participle of buy is bought.' },
+            { id: '12-18', unit: 12, topic: 'Shopping', type: 'fill-blank', level: 'application', careerField: 'HVAC', questionText: 'We didn\'t buy ___ (any) copper pipes yesterday.', correctAnswer: 'any', explanation: 'Use "any" in negative sentences.' },
+            { id: '12-19', unit: 12, topic: 'Shopping', type: 'fill-blank', level: 'application', careerField: 'Mechatronics', questionText: 'She ___ (past simple) to the hardware store last night.', correctAnswer: 'went', explanation: 'Past simple of go is went.' },
+            { id: '12-20', unit: 12, topic: 'Shopping', type: 'fill-blank', level: 'application', careerField: 'Automation', questionText: 'I ___ (have) already paid for the spare parts.', correctAnswer: 'have', explanation: 'Present perfect uses "have" with "I".' }
+        ];
+
+        // --- TOPICS DATA ---
+        const topics = [
+            { unit: 1, title: 'Family, Friends & Jobs', icon: '👨‍🔧', color: 'bg-blue-100', grammar: 'Be, possessive adj, present simple', vocab: 'Jobs, activities', career: 'IT, HVAC, Automation, Electrician' },
+            { unit: 2, title: 'Leisure Time & Abilities', icon: '⚽', color: 'bg-yellow-100', grammar: 'Adverbs of freq, can/can\'t', vocab: 'Sports, free-time', career: 'Using tools, software' },
+            { unit: 3, title: 'Places & Directions', icon: '🏢', color: 'bg-pink-100', grammar: 'There is/are, prepositions', vocab: 'Places, workshop items', career: 'Lab, server room, tool cabinet' },
+            { unit: 4, title: 'Food, Drink & Health', icon: '🍎', color: 'bg-blue-100', grammar: 'Countable/Uncountable, should', vocab: 'Food, health habits', career: 'Healthy habits for techs' },
+            { unit: 5, title: 'Special Occasions & Clothes', icon: '👕', color: 'bg-yellow-100', grammar: 'Present continuous', vocab: 'Clothes, safety gear', career: 'Uniforms, boots, helmets' },
+            { unit: 6, title: 'Vacation & Past Activities', icon: '✈️', color: 'bg-pink-100', grammar: 'Past simple (was/were, regular)', vocab: 'Vacation, past events', career: 'Factory visits, training' },
+            { unit: 7, title: 'Daily Activities & Personality', icon: '⏰', color: 'bg-blue-100', grammar: 'Present simple/continuous, gerunds', vocab: 'Routines, personality', career: 'Teamwork, responsibility' },
+            { unit: 8, title: 'Hobbies & Interests', icon: '🎮', color: 'bg-yellow-100', grammar: 'Past simple vs continuous', vocab: 'Hobbies, play/do/go', career: 'Coding, robotics, design' },
+            { unit: 9, title: 'Future Plans', icon: '🚀', color: 'bg-pink-100', grammar: 'Will, going to, quantifiers', vocab: 'Celebrations, festivals', career: 'Future jobs, study plans' },
+            { unit: 10, title: 'Appearance & Personality', icon: '🔍', color: 'bg-blue-100', grammar: 'Comparatives, superlatives', vocab: 'Personality adjectives', career: 'Comparing tools & workers' },
+            { unit: 11, title: 'Technology', icon: '💻', color: 'bg-yellow-100', grammar: 'Present perfect (for, since, yet)', vocab: 'Tech devices', career: 'Computers, sensors, software' },
+            { unit: 12, title: 'Shopping', icon: '🛒', color: 'bg-pink-100', grammar: 'Present perfect vs past simple', vocab: 'Shopping habits', career: 'Buying tools, cables, parts' }
+        ];
+
+        // --- UTILS ---
+        const shuffle = (array) => {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        };
+
+        // --- REACT COMPONENTS ---
+        const { useState, useEffect, useMemo } = React;
+
+        const Badge = ({ text, colorClass }) => (
+            <span className={`text-xs font-bold px-2 py-1 rounded-full ${colorClass}`}>
+                {text}
+            </span>
+        );
+
+        const MultipleChoice = ({ question, onAnswer, answered, selectedAnswer }) => {
+            return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 fade-in">
+                    {question.options.map((opt, i) => {
+                        let btnClass = "p-4 rounded-xl text-lg font-bold border-2 transition-all ";
+                        if (!answered) {
+                            btnClass += "border-blue-200 bg-white hover:bg-blue-50 hover:border-brand-blue hover:shadow-md cursor-pointer";
+                        } else {
+                            if (opt === question.correctAnswer) {
+                                btnClass += "bg-green-100 border-green-500 text-green-800";
+                            } else if (opt === selectedAnswer) {
+                                btnClass += "bg-red-100 border-red-500 text-red-800";
+                            } else {
+                                btnClass += "bg-gray-100 border-gray-200 text-gray-400 opacity-50";
+                            }
+                        }
+                        return (
+                            <button 
+                                key={i} 
+                                disabled={answered}
+                                onClick={() => onAnswer(opt)}
+                                className={btnClass}
+                            >
+                                {['A','B','C','D'][i]}. {opt}
+                            </button>
+                        );
+                    })}
+                </div>
+            );
+        };
+
+        const FillBlank = ({ question, onAnswer, answered, userAnswer }) => {
+            const [val, setVal] = useState("");
+            
+            useEffect(() => { setVal(""); }, [question]); // Reset on new question
+
+            let inputClass = "w-full p-4 border-2 rounded-xl text-xl font-bold mt-6 ";
+            if (!answered) {
+                inputClass += "border-brand-blue bg-white focus:outline-none focus:ring-4 focus:ring-blue-200";
+            } else {
+                const isCorrect = val.trim().toLowerCase() === question.correctAnswer.toLowerCase();
+                if (isCorrect) inputClass += "bg-green-100 border-green-500 text-green-800";
+                else inputClass += "bg-red-100 border-red-500 text-red-800";
+            }
+
+            return (
+                <div className="fade-in max-w-lg mx-auto">
+                    <input 
+                        type="text" 
+                        disabled={answered}
+                        value={answered ? (userAnswer || val) : val}
+                        onChange={(e) => setVal(e.target.value)}
+                        placeholder="Type your answer here..."
+                        className={inputClass}
+                        onKeyDown={(e) => { if(e.key === 'Enter' && val.trim() && !answered) onAnswer(val.trim()); }}
+                    />
+                    {!answered && (
+                        <button 
+                            onClick={() => onAnswer(val.trim())} 
+                            disabled={!val.trim()}
+                            className="mt-6 w-full bg-brand-yellow hover:bg-brand-yellowhover text-brand-blue font-black text-xl py-4 rounded-xl transition-transform hover:scale-105 disabled:opacity-50 disabled:transform-none shadow-lg"
+                        >
+                            Check Answer
+                        </button>
+                    )}
+                </div>
+            );
+        };
+
+        const Matching = ({ question, onAnswer, answered, userAnswer }) => {
+            const rightOptions = useMemo(() => shuffle([...question.pairs].map(p => p.right)), [question]);
+            const [selections, setSelections] = useState({});
+
+            useEffect(() => { setSelections({}); }, [question]);
+
+            const isReady = Object.keys(selections).length === question.pairs.length;
+
+            return (
+                <div className="mt-6 space-y-4 fade-in">
+                    {question.pairs.map((p, i) => {
+                        let selectClass = "w-full p-3 border-2 rounded-lg font-bold text-gray-800 ";
+                        if (!answered) {
+                            selectClass += "border-blue-300 focus:border-brand-blue focus:outline-none";
+                        } else {
+                            if (selections[p.left] === p.right) selectClass += "bg-green-100 border-green-500";
+                            else selectClass += "bg-red-100 border-red-500";
+                        }
+
+                        return (
+                            <div key={i} className="flex flex-col md:flex-row md:items-center gap-2 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                <div className="md:w-1/2 font-bold text-lg text-brand-blue">{p.left}</div>
+                                <div className="md:w-1/2 flex items-center justify-center">
+                                    {answered && selections[p.left] === p.right && <span className="mr-2 text-2xl">✅</span>}
+                                    {answered && selections[p.left] !== p.right && <span className="mr-2 text-2xl">❌</span>}
+                                    <select
+                                        disabled={answered}
+                                        value={selections[p.left] || ''}
+                                        onChange={(e) => setSelections(prev => ({...prev, [p.left]: e.target.value}))}
+                                        className={selectClass}
+                                    >
+                                        <option value="" disabled>Select match...</option>
+                                        {rightOptions.map(ro => <option key={ro} value={ro}>{ro}</option>)}
+                                    </select>
+                                </div>
+                            </div>
+                        )
+                    })}
+                    {!answered && (
+                         <button 
+                            onClick={() => onAnswer(selections)} 
+                            disabled={!isReady}
+                            className="mt-6 w-full bg-brand-yellow hover:bg-brand-yellowhover text-brand-blue font-black text-xl py-4 rounded-xl transition-transform hover:scale-105 disabled:opacity-50 disabled:transform-none shadow-lg"
+                        >
+                            Check Answer
+                        </button>
+                    )}
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [view, setView] = useState('home'); // home, quiz, results, review
+            const [activeQuiz, setActiveQuiz] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [score, setScore] = useState(0);
+            const [wrongAnswers, setWrongAnswers] = useState([]);
+            
+            const [answered, setAnswered] = useState(false);
+            const [userAns, setUserAns] = useState(null);
+            const [isCorrect, setIsCorrect] = useState(false);
+
+            const [stats, setStats] = useState({ bestScore: 0, completed: 0 });
+
+            // THÊM MỚI: Trạng thái lưu loại bài kiểm tra và URL Google Script
+            const [testTitle, setTestTitle] = useState('');
+            const [isSubmitting, setIsSubmitting] = useState(false);
+            
+            // THÊM MỚI: Thông tin học sinh
+            const [studentName, setStudentName] = useState('');
+            const [studentClass, setStudentClass] = useState('');
+            const [formError, setFormError] = useState('');
+            
+            // DÁN URL BẠN COPY Ở BƯỚC 3 VÀO ĐÂY
+            const GOOGLE_SHEET_APP_URL = 'https://script.google.com/macros/s/AKfycbzXQwLxYdxmn8fcJMvm-e1SDpZTHIA7SWnLh7aiCTRgjXixS87U7m0xMlezOqKdugtF/exec';
+
+            useEffect(() => {
+                const s = JSON.parse(localStorage.getItem('careerEngStats'));
+                if(s) setStats(s);
+                
+                // Load thông tin học sinh đã lưu để không phải nhập lại nhiều lần
+                const savedName = localStorage.getItem('careerEngName');
+                const savedClass = localStorage.getItem('careerEngClass');
+                if(savedName) setStudentName(savedName);
+                if(savedClass) setStudentClass(savedClass);
+            }, []);
+
+            const saveStats = (finalScore) => {
+                const newStats = {
+                    bestScore: Math.max(stats.bestScore, finalScore),
+                    completed: stats.completed + 1
+                };
+                setStats(newStats);
+                localStorage.setItem('careerEngStats', JSON.stringify(newStats));
+            };
+
+            // Hàm kiểm tra thông tin trước khi bắt đầu
+            const checkStudentInfoAndStart = (startFunction) => {
+                if (!studentName.trim() || !studentClass.trim()) {
+                    setFormError('Please enter your Full Name and Class below before starting!');
+                    // Tự động cuộn lên form nếu thiếu thông tin
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                setFormError('');
+                
+                // Lưu vào local storage
+                localStorage.setItem('careerEngName', studentName.trim());
+                localStorage.setItem('careerEngClass', studentClass.trim());
+                
+                startFunction();
+            };
+
+            const startTopic = (unit) => {
+                const unitQuestions = questionBank.filter(q => q.unit === unit);
+                setActiveQuiz(shuffle([...unitQuestions])); // Shuffle the 20 questions
+                setTestTitle(`Unit ${unit}`); // Lưu tên bài kiểm tra
+                resetQuizState();
+                setView('quiz');
+            };
+
+            const startRandom = () => {
+                const shuffledBank = shuffle([...questionBank]);
+                setActiveQuiz(shuffledBank.slice(0, 20)); // Take 20 random questions
+                setTestTitle('Random 20 Questions'); // Lưu tên bài kiểm tra
+                resetQuizState();
+                setView('quiz');
+            };
+
+            const resetQuizState = () => {
+                setCurrentIndex(0);
+                setScore(0);
+                setWrongAnswers([]);
+                setAnswered(false);
+                setUserAns(null);
+            };
+
+            const handleAnswer = (answer) => {
+                setUserAns(answer);
+                setAnswered(true);
+                const q = activeQuiz[currentIndex];
+                
+                let correct = false;
+                if (q.type === 'multiple-choice') {
+                    correct = answer === q.correctAnswer;
+                } else if (q.type === 'fill-blank') {
+                    correct = answer.toLowerCase() === q.correctAnswer.toLowerCase();
+                } else if (q.type === 'matching') {
+                    correct = q.pairs.every(p => answer[p.left] === p.right);
+                }
+
+                setIsCorrect(correct);
+                if (correct) {
+                    setScore(prev => prev + 1);
+                } else {
+                    setWrongAnswers(prev => [...prev, { question: q, userAnswer: answer }]);
+                }
+            };
+
+            const handleNext = () => {
+                if (currentIndex < activeQuiz.length - 1) {
+                    setCurrentIndex(prev => prev + 1);
+                    setAnswered(false);
+                    setUserAns(null);
+                } else {
+                    const finalScore = score + (isCorrect ? 1 : 0);
+                    saveStats(finalScore); // Ensure last score is counted if correct
+                    sendToGoogleSheet(finalScore); // Gửi dữ liệu lên Sheet
+                    setView('results');
+                }
+            };
+
+            // THÊM MỚI: Hàm gửi dữ liệu lên Google Sheet
+            const sendToGoogleSheet = async (finalScore) => {
+                if (!GOOGLE_SHEET_APP_URL || GOOGLE_SHEET_APP_URL === 'THAY_URL_WEB_APP_CUA_BAN_VAO_DAY') return;
+                
+                setIsSubmitting(true);
+                const data = {
+                    date: new Date().toLocaleString('vi-VN'),
+                    studentName: studentName.trim(), // Gửi Tên
+                    studentClass: studentClass.trim(), // Gửi Lớp
+                    testType: testTitle,
+                    score: finalScore,
+                    percentage: Math.round((finalScore / 20) * 100) + '%'
+                };
+
+                try {
+                    // Dùng 'text/plain' để tránh lỗi CORS chặn khi gửi từ Frontend lên Google Script
+                    await fetch(GOOGLE_SHEET_APP_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    console.log("Đã lưu điểm thành công!");
+                } catch (error) {
+                    console.error("Lỗi khi lưu điểm:", error);
+                } finally {
+                    setIsSubmitting(false);
+                }
+            };
+
+            // VIEWS
+            if (view === 'home') {
+                return (
+                    <div className="min-h-screen pb-20 fade-in">
+                        {/* Header Section */}
+                        <div className="bg-brand-blue text-white py-16 px-6 text-center rounded-b-[3rem] shadow-xl">
+                            <h1 className="text-4xl md:text-6xl font-black mb-4">CAREER ENGLISH REVIEW</h1>
+                            <h2 className="text-xl md:text-2xl font-semibold mb-6 text-brand-yellow">English Practice for IT, HVAC, Mechatronics & Automation</h2>
+                            <p className="max-w-2xl mx-auto text-lg mb-8 opacity-90">
+                                Practice English through real-life and career-related topics. Choose a topic below or start a random 20-question review test.
+                            </p>
+                            
+                            {/* THÊM MỚI: Form nhập thông tin học sinh */}
+                            <div className="bg-white/10 p-6 rounded-3xl max-w-2xl mx-auto mb-8 border border-white/20 backdrop-blur-sm">
+                                <h3 className="text-2xl font-bold mb-4 text-brand-yellow">Student Information</h3>
+                                {formError && <div className="bg-red-500/20 text-red-200 border border-red-500/50 p-3 rounded-xl mb-4 font-bold animate-pulse">{formError}</div>}
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                                    <div>
+                                        <label className="block text-sm font-bold mb-2">Full Name:</label>
+                                        <input 
+                                            type="text" 
+                                            value={studentName}
+                                            onChange={(e) => { setStudentName(e.target.value); setFormError(''); }}
+                                            className="w-full p-4 rounded-xl text-brand-blue font-bold focus:ring-4 focus:ring-brand-yellow outline-none" 
+                                            placeholder="e.g. Nguyen Van A" 
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold mb-2">Class:</label>
+                                        <input 
+                                            type="text" 
+                                            value={studentClass}
+                                            onChange={(e) => { setStudentClass(e.target.value); setFormError(''); }}
+                                            className="w-full p-4 rounded-xl text-brand-blue font-bold focus:ring-4 focus:ring-brand-yellow outline-none" 
+                                            placeholder="e.g. 12A1" 
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button 
+                                onClick={() => checkStudentInfoAndStart(startRandom)}
+                                className="bg-brand-yellow hover:bg-brand-yellowhover text-brand-blue font-black text-2xl py-4 px-10 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95"
+                            >
+                                Start Learning Now
+                            </button>
+                            
+                            {/* Simple Stats */}
+                            <div className="mt-8 flex justify-center gap-8 text-sm font-bold bg-white/10 w-max mx-auto px-6 py-3 rounded-full">
+                                <div>🏆 Best Score: {stats.bestScore}/20</div>
+                                <div>📚 Completed Quizzes: {stats.completed}</div>
+                            </div>
+                        </div>
+
+                        {/* Topics Grid */}
+                        <div className="max-w-7xl mx-auto px-6 mt-12">
+                            <h3 className="text-3xl font-black text-brand-blue mb-8 text-center">Choose a Topic</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                {topics.map(t => (
+                                    <div key={t.unit} className="bg-white rounded-2xl p-6 shadow-md border-t-4 border-brand-blue card-hover flex flex-col h-full">
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <div className={`text-4xl p-3 rounded-2xl ${t.color}`}>{t.icon}</div>
+                                            <div>
+                                                <span className="text-sm font-bold text-gray-400">Unit {t.unit}</span>
+                                                <h4 className="text-xl font-black text-brand-blue leading-tight">{t.title}</h4>
+                                            </div>
+                                        </div>
+                                        <div className="text-sm space-y-2 mb-6 flex-grow">
+                                            <p><span className="font-bold text-gray-700">Grammar:</span> {t.grammar}</p>
+                                            <p><span className="font-bold text-gray-700">Vocab:</span> {t.vocab}</p>
+                                            <p><span className="font-bold text-brand-pink">Career:</span> {t.career}</p>
+                                        </div>
+                                        <button 
+                                            onClick={() => checkStudentInfoAndStart(() => startTopic(t.unit))}
+                                            className="w-full bg-brand-pink hover:bg-brand-pinkhover text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105"
+                                        >
+                                            Start Topic
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (view === 'quiz') {
+                const q = activeQuiz[currentIndex];
+                const progressPct = ((currentIndex + 1) / activeQuiz.length) * 100;
+
+                return (
+                    <div className="min-h-screen bg-brand-bg py-8 px-4 flex flex-col fade-in">
+                        <div className="max-w-4xl mx-auto w-full bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col flex-grow">
+                            
+                            {/* Header */}
+                            <div className="bg-brand-blue p-6 text-white">
+                                <div className="flex justify-between items-center mb-4">
+                                    <span className="font-bold text-brand-yellow">Question {currentIndex + 1}/20</span>
+                                    <span className="font-bold">{q.topic}</span>
+                                    <button onClick={() => setView('home')} className="text-sm hover:underline">Quit</button>
+                                </div>
+                                <div className="w-full bg-white/20 rounded-full h-2">
+                                    <div className="bg-brand-yellow h-2 rounded-full transition-all duration-300" style={{width: `${progressPct}%`}}></div>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mt-4">
+                                    <Badge text={q.type.toUpperCase().replace('-',' ')} colorClass="bg-purple-500 text-white" />
+                                    <Badge text={q.level.toUpperCase()} colorClass={q.level === 'recognition' ? 'bg-green-500 text-white' : q.level === 'understanding' ? 'bg-blue-500 text-white' : 'bg-orange-500 text-white'} />
+                                    <Badge text={q.careerField} colorClass="bg-brand-pink text-white" />
+                                </div>
+                            </div>
+
+                            {/* Question Body */}
+                            <div className="p-8 flex-grow flex flex-col justify-center">
+                                <h2 className="text-2xl md:text-3xl font-black text-brand-blue mb-8 text-center">{q.questionText}</h2>
+                                
+                                {q.type === 'multiple-choice' && <MultipleChoice question={q} onAnswer={handleAnswer} answered={answered} selectedAnswer={userAns} />}
+                                {q.type === 'fill-blank' && <FillBlank question={q} onAnswer={handleAnswer} answered={answered} userAnswer={userAns} />}
+                                {q.type === 'matching' && <Matching question={q} onAnswer={handleAnswer} answered={answered} userAnswer={userAns} />}
+                            </div>
+
+                            {/* Feedback Footer */}
+                            {answered && (
+                                <div className={`p-6 border-t-4 animate-pulse-once ${isCorrect ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`}>
+                                    <div className="flex items-center gap-4 mb-2">
+                                        <div className={`text-3xl ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
+                                            {isCorrect ? '✅' : '❌'}
+                                        </div>
+                                        <div>
+                                            <h3 className={`text-xl font-black ${isCorrect ? 'text-green-700' : 'text-red-700'}`}>
+                                                {isCorrect ? 'Correct!' : 'Incorrect'}
+                                            </h3>
+                                        </div>
+                                    </div>
+                                    
+                                    {!isCorrect && q.type !== 'matching' && (
+                                        <p className="text-gray-800 font-bold mb-2">
+                                            Correct Answer: <span className="text-brand-blue">{q.correctAnswer}</span>
+                                        </p>
+                                    )}
+                                    <p className="text-gray-600 mb-6 bg-white p-3 rounded-lg border shadow-sm">
+                                        💡 {q.explanation}
+                                    </p>
+                                    
+                                    <button 
+                                        onClick={handleNext}
+                                        className="w-full bg-brand-blue hover:bg-brand-bluehover text-white font-black text-xl py-4 rounded-xl shadow-md transition-transform hover:scale-105"
+                                    >
+                                        {currentIndex < activeQuiz.length - 1 ? 'Next Question ➡️' : 'See Results 🏆'}
+                                    </button>
+                                </div>
+                            )}
+
+                        </div>
+                    </div>
+                );
+            }
+
+            if (view === 'results') {
+                const percentage = Math.round((score / 20) * 100);
+                let message = "";
+                let msgColor = "";
+                let emoji = "";
+
+                if (percentage >= 90) { message = "Excellent! You are ready for the next challenge."; msgColor = "text-green-600"; emoji = "🎉"; }
+                else if (percentage >= 70) { message = "Good job! Review a few mistakes and try again."; msgColor = "text-blue-600"; emoji = "👍"; }
+                else if (percentage >= 50) { message = "Keep practicing. Focus on the questions you missed."; msgColor = "text-yellow-600"; emoji = "💪"; }
+                else { message = "Do not worry. Review the topic and try again."; msgColor = "text-brand-pink"; emoji = "📚"; }
+
+                return (
+                    <div className="min-h-screen py-12 px-4 flex items-center justify-center fade-in">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-10 text-center">
+                            <h2 className="text-4xl font-black text-brand-blue mb-4">Quiz Complete!</h2>
+                            
+                            <div className="relative w-48 h-48 mx-auto mb-8 flex items-center justify-center bg-brand-bg rounded-full border-8 border-brand-yellow shadow-inner">
+                                <div className="text-5xl font-black text-brand-blue">{percentage}%</div>
+                            </div>
+
+                            <p className="text-2xl font-bold mb-2 text-gray-700">You scored {score} out of 20</p>
+                            <p className={`text-xl font-bold mb-8 ${msgColor}`}>{emoji} {message}</p>
+
+                            <div className="flex justify-center gap-6 mb-10 text-lg">
+                                <div className="bg-green-100 text-green-800 px-6 py-3 rounded-xl font-bold">✅ {score} Correct</div>
+                                <div className="bg-red-100 text-red-800 px-6 py-3 rounded-xl font-bold">❌ {20 - score} Wrong</div>
+                            </div>
+
+                            <div className="flex flex-col md:flex-row gap-4 justify-center">
+                                {wrongAnswers.length > 0 && (
+                                    <button 
+                                        onClick={() => setView('review')}
+                                        className="bg-brand-pink hover:bg-brand-pinkhover text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform hover:scale-105"
+                                    >
+                                        Review Wrong Answers
+                                    </button>
+                                )}
+                                <button 
+                                    onClick={() => setView('home')}
+                                    className="bg-brand-blue hover:bg-brand-bluehover text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform hover:scale-105"
+                                >
+                                    Back to Home
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (view === 'review') {
+                return (
+                    <div className="min-h-screen py-12 px-4 fade-in">
+                        <div className="max-w-4xl mx-auto">
+                            <div className="flex justify-between items-center mb-8">
+                                <h2 className="text-4xl font-black text-brand-blue">Review Your Mistakes</h2>
+                                <button 
+                                    onClick={() => setView('results')}
+                                    className="bg-white text-brand-blue border-2 border-brand-blue hover:bg-blue-50 font-bold py-2 px-6 rounded-full"
+                                >
+                                    Back
+                                </button>
+                            </div>
+
+                            <div className="space-y-6">
+                                {wrongAnswers.map((wa, idx) => (
+                                    <div key={idx} className="bg-white rounded-2xl shadow-md overflow-hidden border-l-8 border-brand-pink">
+                                        <div className="bg-gray-50 p-4 border-b flex flex-wrap gap-2 items-center">
+                                            <span className="font-bold text-gray-500 mr-2">Q{idx+1}</span>
+                                            <Badge text={wa.question.topic} colorClass="bg-blue-100 text-brand-blue" />
+                                            <Badge text={wa.question.level} colorClass="bg-gray-200 text-gray-700" />
+                                            <Badge text={wa.question.careerField} colorClass="bg-brand-pink text-white" />
+                                        </div>
+                                        <div className="p-6">
+                                            <p className="text-xl font-bold text-brand-blue mb-4">{wa.question.questionText}</p>
+                                            
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                                <div className="bg-red-50 p-4 rounded-xl border border-red-100">
+                                                    <span className="text-xs font-bold text-red-500 uppercase block mb-1">Your Answer:</span>
+                                                    <span className="font-semibold text-red-800">
+                                                        {wa.question.type === 'matching' 
+                                                            ? JSON.stringify(wa.userAnswer).replace(/[{""}]/g,'') 
+                                                            : wa.userAnswer || <i>(No answer)</i>}
+                                                    </span>
+                                                </div>
+                                                <div className="bg-green-50 p-4 rounded-xl border border-green-100">
+                                                    <span className="text-xs font-bold text-green-600 uppercase block mb-1">Correct Answer:</span>
+                                                    <span className="font-semibold text-green-800">
+                                                        {wa.question.type === 'matching' 
+                                                            ? wa.question.pairs.map(p => `${p.left} ➔ ${p.right}`).join(' | ') 
+                                                            : wa.question.correctAnswer}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="bg-blue-50 p-4 rounded-xl text-blue-900 border border-blue-100">
+                                                <span className="font-bold">Explanation:</span> {wa.question.explanation}
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="mt-8 text-center">
+                                <button 
+                                    onClick={() => setView('home')}
+                                    className="bg-brand-blue hover:bg-brand-bluehover text-white font-bold py-4 px-10 rounded-full shadow-lg transition-transform hover:scale-105"
+                                >
+                                    Finish Review & Return Home
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            return null;
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
